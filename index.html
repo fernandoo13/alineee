@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aline & Fernando ❤️</title>
+    <style>
+        /* RESET */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background: #fff0f5; overflow-x: hidden; }
+
+        /* LOGIN */
+        #loginPage {
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background: linear-gradient(to right, #ffccd5, #ffc1cc);
+            position: relative;
+        }
+        #loginBox {
+            background-color: #fff0f5;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255,105,135,0.4);
+            text-align: center;
+        }
+        #loginBox h2 { color: #ff4d6d; margin-bottom: 20px; font-size: 2em; }
+        #loginBox input {
+            width: 100%; padding: 10px; margin: 10px 0;
+            border-radius: 10px; border: 2px solid #ff4d6d;
+        }
+        #loginBox button {
+            width: 100%; padding: 10px;
+            background-color: #ff4d6d; color: white;
+            border: none; border-radius: 10px; font-size: 1em;
+            cursor: pointer; transition: 0.3s;
+        }
+        #loginBox button:hover { background-color: #ff1e3c; }
+
+        /* PÁGINA PRINCIPAL */
+        #mainPage { display: none; }
+        header {
+            background-color: #ff6b81;
+            padding: 20px; text-align: center; color: white;
+            font-size: 2em; position: relative;
+        }
+        header::after {
+            content: "❤️"; position: absolute; right: 20px; top: 20px; font-size: 2em;
+        }
+        nav { display: flex; justify-content: center; margin-top: 10px; }
+        nav a { margin: 0 15px; text-decoration: none; color: white; font-weight: bold; }
+        nav a:hover { color: #ffe3e6; }
+
+        /* Galeria */
+        .gallery {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+            gap: 15px; max-width: 1200px; margin: 30px auto; padding: 0 20px;
+        }
+        .gallery img {
+            width: 100%; border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .gallery img:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(255,105,135,0.5); }
+
+        footer {
+            text-align: center; padding: 20px; background-color: #ff6b81;
+            color: white; margin-top: 30px;
+        }
+
+        /* Corações flutuantes */
+        .heart {
+            position: absolute; font-size: 2em;
+            animation: float 6s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-200px) rotate(180deg); opacity: 0.7; }
+            100% { transform: translateY(-400px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <div id="loginBox">
+        <h2>Aline & Fernando ❤️</h2>
+        <input type="text" id="username" placeholder="Usuário">
+        <input type="password" id="password" placeholder="Senha">
+        <button onclick="login()">Entrar</button>
+        <p id="error" style="color:red; margin-top:10px;"></p>
+    </div>
+</div>
+
+<!-- PÁGINA PRINCIPAL -->
+<div id="mainPage">
+    <header>
+        Bem-vinda, Aline ❤️ eu te amuhhhhhhhhh meu amor
+    </header>
+    <section class="gallery">
+        <!-- 20 Fotos de exemplo -->
+
+        <img src="IMG_20240930_150615_096.webp" alt="Foto 1">
+        <img src="IMG_20241016_060928.jpg" alt="Foto 2">
+        <img src="IMG_20241024_203312_204.webp" alt="Foto 3">
+        <img src="IMG_20241104_062827_068.webp" alt="Foto 4">
+        <img src="IMG_20241104_063525_155.webp" alt="Foto 5">
+        <img src="IMG_20241104_063626_719.webp" alt="Foto 6">
+        <img src="IMG_20241203_114304.jpg" alt="Foto 7">
+        <img src="IMG_20241206_065209_809.webp" alt="Foto 8">
+        <img src="IMG_20241206_065247_484.webp" alt="Foto 9">
+        <img src="IMG_20250715_204310_772.jpg" alt="Foto 10">
+
+
+    </section>
+    <footer>Feito com ❤️ para Aline,  meu amor voçe é minha luz minha vida e meu tudo, quero voçê para o resto  da minha vida</footer>
+</div>
+
+<script>
+    // LOGIN
+    function login() {
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
+        const error = document.getElementById('error');
+
+        if(user === "Aline e Fernando" && pass === "22/09/2024") {
+            document.getElementById('loginPage').style.display = "none";
+            document.getElementById('mainPage').style.display = "block";
+        } else {
+            error.textContent = "Usuário ou senha incorretos!";
+        }
+    }
+
+    // Corações flutuantes
+    const colors = ['#ff4d6d', '#ff6b81', '#ff85a2', '#ffc1cc'];
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (Math.random() * 30 + 15) + 'px';
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        heart.textContent = '❤️';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 6000);
+    }
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
